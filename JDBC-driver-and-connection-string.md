@@ -65,8 +65,8 @@ In order to secure the traffic between the driver and the Cassandra cluster, add
   ```
   jdbc:cassandra://host1--host2--host3:9042/keyspace?sslenginefactory=com.company.package.CustomSslEngineFactory
   ```
-  > [!NOTE]
-  > Using a custom SSL engine factory is not recommended in most cases, always prefer using the standard JSSE properties if you can.
+> [!NOTE]
+> Using a custom SSL engine factory is not recommended in most cases, always prefer using the standard JSSE properties if you can.
 
 The argument `sslEngineFactory` will be ignored if the argument `enableSsl` is `false` but SSL will be enabled if `sslEngineFactory` is present even if `enableSsl` is missing.
 
