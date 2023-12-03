@@ -16,7 +16,7 @@ An example of basic JDBC URL is: `jdbc:cassandra://localhost:9042/keyspace?local
 > [!IMPORTANT]
 > You also have to specify the name of the local data center (`localdatacenter`) to use when the default load balancing policy is defined (see section about [connection options](#connection-options) below about load balancing policies) and no configuration file is specified. 
 
-# Multiple contact points
+# Using multiple contact points
 
 You can give the driver any number of hosts you want separated by "--". You can optionally specify a port for each host. If only one port is specified after all the listed hosts, it applies to all hosts. If no port is specified at all, the default Cassandra port (9042) is used. 
 
@@ -57,7 +57,7 @@ The different acceptable options in the JDBC URL for this driver are:
 | keepalive | boolean | Whether the TCP keep-alive is enabled. By default, it's disabled (see the property `advanced.socket.keep-alive`). For further information, see the properties documentation in the [Configuration reference](https://docs.datastax.com/en/developer/java-driver/latest/manual/core/configuration/reference) page. | `jdbc:cassandra://host1--host2--host3:9042/keyspace?keepalive=true` |
 | tcpnodelay | boolean | Whether the [Nagle's algorithm](https://en.wikipedia.org/wiki/Nagle%27s_algorithm) is enabled. By default, it's enabled (see the property `advanced.socket.tcp-no-delay`). For further information, see the properties documentation in the [Configuration reference](https://docs.datastax.com/en/developer/java-driver/latest/manual/core/configuration/reference) page. | `jdbc:cassandra://host1--host2--host3:9042/keyspace?tcpnodelay=false` |
 
-# Securing connection with SSL/TLS
+# Securing connection with TLS
 
 In order to secure the traffic between the driver and the Cassandra cluster, add at least one of these arguments to the JDBC URL:
 * `enablessl=true`: the `DefaultSslEngineFactory` will be used with the JSSE system properties defined for your application
