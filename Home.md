@@ -12,3 +12,4 @@ Welcome to the wiki of JDBC wrapper of the Java Driver for Apache Cassandra®, a
   * [Advanced configuration and examples](https://github.com/ing-bank/cassandra-jdbc-wrapper/wiki/Documentation)
   * [Compatibility](https://github.com/ing-bank/cassandra-jdbc-wrapper/wiki/Compatibility)
 * [Contribution guidelines](https://github.com/ing-bank/cassandra-jdbc-wrapper/blob/master/CONTRIBUTING.md)
+* [Roadmap](https://github.com/ing-bank/cassandra-jdbc-wrapper/wiki/Roadmap)
