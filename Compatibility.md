@@ -13,7 +13,7 @@ The following table specifies the compatibility of this JDBC wrapper with differ
 </thead>
 <tbody>
 <tr>
-<td rowspan="2">4.11.0 (next release)</td>
+<td rowspan="2">4.11.0</td>
 <td rowspan="4">4.17.0</td>
 <td>2.1 - 4.x ✅</td>
 <td>5.0 - 6.x ✅ </td>
@@ -48,7 +48,7 @@ The following table specifies the compatibility of this JDBC wrapper with differ
 
 ✅ Fully compatible
 
-🟡 Compatibility tested with Cassandra 5.0-alpha2 and DataStax Entreprise 7.0-a.
+🟡 Compatibility tested with Cassandra 5.0.0-alpha2 and DataStax Entreprise 7.0.0-a.
 
 🔶 Partially compatible: only for support of CQL type `vector` ([CEP-30](https://cwiki.apache.org/confluence/x/OQ40Dw)).
 
