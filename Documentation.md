@@ -1,4 +1,4 @@
-Please find below the table of contents of the JDBC wrapper of the Java Driver for Apache Cassandra®.
+Please find below the table of contents of the documentation of the JDBC wrapper of the Java Driver for Apache Cassandra®.
 
 * [JDBC driver and connection string](https://github.com/ing-bank/cassandra-jdbc-wrapper/wiki/JDBC-driver-and-connection-string)
   * [Basic usage](https://github.com/ing-bank/cassandra-jdbc-wrapper/wiki/JDBC-driver-and-connection-string#basic-usage)
