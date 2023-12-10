@@ -48,7 +48,7 @@ The following table specifies the compatibility of this JDBC wrapper with differ
 
 ✅ Fully compatible
 
-🟡 Compatibility tested with Cassandra 5.0.0-alpha2 and DataStax Entreprise 7.0.0-a.
+🟡 Compatibility tested with Cassandra 5.0.0-beta1 and DataStax Entreprise 7.0.0-a.
 
 🔶 Partially compatible: only for support of CQL type `vector` ([CEP-30](https://cwiki.apache.org/confluence/x/OQ40Dw)).
 
