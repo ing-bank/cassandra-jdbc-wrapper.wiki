@@ -56,6 +56,7 @@ The different acceptable options in the JDBC URL for this driver are:
 | connecttimeout | int | A custom connection timeout in milliseconds. By default, the connection timeout is 5 seconds (see the property `advanced.connection.connect-timeout`). For further information, see the properties documentation in the [Configuration reference](https://docs.datastax.com/en/developer/java-driver/latest/manual/core/configuration/reference) page. | To define a connection timeout of 10 seconds: `jdbc:cassandra://host1--host2--host3:9042/keyspace?connecttimeout=10000` |
 | keepalive | boolean | Whether the TCP keep-alive is enabled. By default, it's disabled (see the property `advanced.socket.keep-alive`). For further information, see the properties documentation in the [Configuration reference](https://docs.datastax.com/en/developer/java-driver/latest/manual/core/configuration/reference) page. | `jdbc:cassandra://host1--host2--host3:9042/keyspace?keepalive=true` |
 | tcpnodelay | boolean | Whether the [Nagle's algorithm](https://en.wikipedia.org/wiki/Nagle%27s_algorithm) is enabled. By default, it's enabled (see the property `advanced.socket.tcp-no-delay`). For further information, see the properties documentation in the [Configuration reference](https://docs.datastax.com/en/developer/java-driver/latest/manual/core/configuration/reference) page. | `jdbc:cassandra://host1--host2--host3:9042/keyspace?tcpnodelay=false` |
+| fetchsize | int | The default fetch size for all the queries returning result sets. This value is the number of rows the server will return in each network frame. It corresponds to the property `datastax-java-driver.basic.request.page-size`. By default, this value is set to 100. For further information, see the documentation about the [paging](https://docs.datastax.com/en/developer/java-driver/latest/manual/core/paging/). | `jdbc:cassandra://host1--host2--host3:9042/keyspace?fetchsize=2000` |
 
 # Securing connection with TLS
 
@@ -114,3 +115,9 @@ jdbc:cassandra:dbaas:///keyspace?consistency=LOCAL_QUORUM&user=my_user&password=
 > Whatever the host(s) given here will be ignored and will be fetched from the cloud secure connect bundle. So, you can let the host part empty.
 
 For further information about connecting to DBaaS, see [cloud documentation](https://docs.datastax.com/en/developer/java-driver/latest/manual/cloud/).
+
+# Connection using Kerberos authentication
+
+To use Kerberos for authentication, add the argument `userkrb5=true` to the JDBC URL. This will enable the Kerberos [`AuthProvider`](https://javadoc.io/static/com.datastax.oss/java-driver-core/4.17.0/com/datastax/oss/driver/api/core/auth/AuthProvider.html) implementation for the connection with default parameters.
+
+See [Authentication reference](https://docs.datastax.com/en/developer/java-driver/latest/manual/core/authentication/) and [Kerberos authenticator for Java driver](https://github.com/instaclustr/cassandra-java-driver-kerberos) for further information.
