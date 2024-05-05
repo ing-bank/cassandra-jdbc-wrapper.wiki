@@ -13,7 +13,7 @@ The following table specifies the compatibility of this JDBC wrapper with differ
 </thead>
 <tbody>
 <tr>
-<td rowspan="2">4.11.x</td>
+<td rowspan="2">≥ 4.11.0</td>
 <td rowspan="4">4.17.0</td>
 <td>2.1 - 4.x ✅</td>
 <td>5.0 - 6.x ✅ </td>
