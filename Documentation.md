@@ -8,6 +8,7 @@ Please find below the table of contents of the documentation of the JDBC wrapper
   * [Securing connection with TLS](https://github.com/ing-bank/cassandra-jdbc-wrapper/wiki/JDBC-driver-and-connection-string#securing-connection-with-tls)
   * [Compliance modes](https://github.com/ing-bank/cassandra-jdbc-wrapper/wiki/JDBC-driver-and-connection-string#compliance-modes)
   * [Connection to cloud databases (DBaaS)](https://github.com/ing-bank/cassandra-jdbc-wrapper/wiki/JDBC-driver-and-connection-string#connection-to-cloud-databases-dbaas)
+  * [Connection using Kerberos authentication](https://github.com/ing-bank/cassandra-jdbc-wrapper/wiki/JDBC-driver-and-connection-string#connection-using-kerberos-authentication)
 * [Working with JDBC API](https://github.com/ing-bank/cassandra-jdbc-wrapper/wiki/Working-with-JDBC-API)
   * [Create a connection](https://github.com/ing-bank/cassandra-jdbc-wrapper/wiki/Working-with-JDBC-API#create-a-connection)
   * [Using simple statements](https://github.com/ing-bank/cassandra-jdbc-wrapper/wiki/Working-with-JDBC-API#using-simple-statements)
