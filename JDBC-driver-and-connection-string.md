@@ -9,7 +9,7 @@ The possible options are detailed below in the section "[Connection options](#co
 An example of basic JDBC URL is: `jdbc:cassandra://localhost:9042/keyspace?localdatacenter=datacenter1` 
 
 > [!TIP]
-> To connect to a DBaaS cluster, please read the section "[Connection to cloud databases (DBaaS)](#connecting-to-cloud-databases-dbaas)".
+> To connect to a DBaaS cluster, please read the section "[Connection to cloud databases (DBaaS)](#connection-to-cloud-databases-dbaas)".
 > 
 > To use a configuration file, please read the section "[Using a configuration file](#using-a-configuration-file)".
 
