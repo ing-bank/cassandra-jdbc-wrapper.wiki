@@ -38,8 +38,29 @@ If you want to use a [configuration file](https://docs.datastax.com/en/developer
 ```
 jdbc:cassandra://host1--host2--host3:9042/keyspace?configfile=/path/to/configuration/application.conf
 ```
+
+## Execution profiles
+
+The configuration file allows to define several [execution profiles](https://docs.datastax.com/en/developer/java-driver/4.17/manual/core/configuration/index.html#execution-profiles). If nothing is specified, the default profile will be used for any query executed by the driver.
+If you want to initialize a connection with a different profile, you can specify the profile name using the parameter `activeprofile`:
+```
+jdbc:cassandra://host1--host2--host3:9042/keyspace?configfile=/path/to/configuration/application.conf&activeprofile=customProfile
+```
+
+Once the connection is established, you can switch to another execution profile at any moment using the method `CassandraConnection.setActiveExecutionProfile(String)`. For example:
+
+```java
+// Assuming connection is a CassandraConnection using the default execution profile.
+// Switch to the execution profile named 'customProfile'.
+connection.setActiveExecutionProfile("customProfile");
+// Perform some queries.
+connection.createStatement().executeQuery("INSERT INTO ...");
+// Restore the default execution profile for the next queries performed with the connection.
+connection.restoreLastExecutionProfile();
+```
+
 > [!WARNING]
-> Be careful when using a specific configuration file since this JDBC wrapper currently supports only the default profile defined in the driver configuration.
+> For versions prior to 4.13.0, the JDBC wrapper only supports the default profile defined in the driver configuration.
 
 # Connection options
 
