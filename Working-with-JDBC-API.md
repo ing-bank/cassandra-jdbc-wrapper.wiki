@@ -397,3 +397,32 @@ public class HelloCassandra {
 * Ensure having a default constructor in the target Java class to avoid deserialization issues.
 * The JSON keys returned by Cassandra are fully lower case. So, if necessary, use `@JsonProperty` Jackson annotation in the target Java class.
 * Each field of the target Java class must use a Java type supported for deserialization of the corresponding CQL type  as listed in the Javadoc of the interface `CassandraResultSetJsonSupport` and for serialization to the corresponding CQL type as listed in the Javadoc of the interface `CassandraStatementJsonSupport`.
+
+# Support of special CQL commands
+
+> [!NOTE]
+> This section is only applicable to the versions ≥4.13.0.
+
+Some of the [special CQL commands available through the `cqlsh` CLI](https://cassandra.apache.org/doc/stable/cassandra/tools/cqlsh.html#special-commands) can be executed using methods `execute()` or `executeQuery()` of a `CassandraStatement` instance.
+
+> [!WARNING]
+> Special CQL commands are not available neither via `executeBatch()` method nor in `PreparedStatement` instances.
+
+## Consistency level management
+
+You can modify the consistency level at any moment using the special CQL command `CONSISTENCY [level]`.
+If there are multiple statements in the same query, the execution will become synchronous and sequential to support consistency level changes correctly.
+
+Example:
+```java
+// Use consistency level 'LOCAL_ONE' for the next queries.
+connection.createStatement().execute("CONSISTENCY LOCAL_ONE");
+
+// Check the current consistency level.
+Statement statement = connection.createStatement();
+statement.execute("CONSISTENCY");
+ResultSet resultSet = statement.getResultSet();
+resultSet.next();
+String currentConsistencyLevel = resultSet.getString("consistency_level");
+System.out.println(currentConsistencyLevel); // This will print: LOCAL_ONE
+```
