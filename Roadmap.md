@@ -2,7 +2,7 @@ This page lists the next features that will be developed and included in the dri
 
 # 4.14.0
 - [ ] Improve `CassandraDataSource` to support all the properties available via the JDBC URL and limit the constructors parameters to a minimum
-- [ ] Support for IPv6 (see [#62](https://github.com/ing-bank/cassandra-jdbc-wrapper/pull/62))
+- [x] Support for IPv6 (see [#62](https://github.com/ing-bank/cassandra-jdbc-wrapper/pull/62))
 - [ ] Add ability to deactivate the verification of the server certificate when SSL is configured
 - [ ] Add support for serial consistency
 - [ ] Add simplified support for connections to AWS keyspaces
