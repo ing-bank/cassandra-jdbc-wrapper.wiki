@@ -9,46 +9,41 @@ The following table specifies the compatibility of this JDBC wrapper with differ
 <th>Apache Cassandra®</th>
 <th>DataStax Enterprise</th>
 <th>DataStax Astra</th>
+<th>Amazon Keyspaces</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td rowspan="2">≥ 4.13.0</td>
+<td>≥ 4.14.0</td>
 <td rowspan="2">4.18.1</td>
-<td>2.1 - 4.x ✅</td>
-<td>5.0 - 6.x ✅ </td>
-<td rowspan="2">✅</td>
+<td>2.1 - 5.0.x ✅</td>
+<td rowspan="4">5.0 - 6.x ✅ </td>
+<td rowspan="6" style="text-align:center">✅</td>
+<td style="text-align:center">✅</td>
 </tr>
 <tr>
-<td>≥ 5.0 🟨</td>
-<td>≥ 7.0 🟨</td>
+<td>4.13.x</td>
+<td>2.1 - 4.x ✅<br>
+≥ 5.0 <sup>(a)</sup> ✅</td>
+<td rowspan="5" style="text-align:center">🟨</td>
 </tr>
 <tr>
-<td rowspan="2">4.11.0 → 4.12.0</td>
-<td rowspan="4">4.17.0</td>
-<td>2.1 - 4.x ✅</td>
-<td>5.0 - 6.x ✅ </td>
-<td rowspan="4">✅</td>
+<td>4.11.0 → 4.12.0</td>
+<td rowspan="2">4.17.0</td>
+<td>2.1 - 4.x ✅<br>
+≥ 5.0 <sup>(b)</sup> ✅</td>
 </tr>
 <tr>
-<td>≥ 5.0 🟡</td>
-<td>≥ 7.0 🟡</td>
-</tr>
-<tr>
-<td rowspan="2">4.10.x</td>
-<td>2.1 - 4.x ✅</td>
-<td>5.0 - 6.x ✅ </td>
-</tr>
-<tr>
-<td>≥ 5.0 🔶</td>
-<td>≥ 7.0 🔶</td>
+<td>4.10.x</td>
+<td>2.1 - 4.x ✅<br>
+≥ 5.0 <sup>(c)</sup> 🟨</td>
 </tr>
 <tr>
 <td>4.9.x </td>
 <td>4.15.0</td>
 <td rowspan="2">2.1 - 4.x ✅</td>
-<td rowspan="2">5.0 - 6.x ✅ </td>
-<td rowspan="2">✅</td>
+<td rowspan="2">5.0 - 6.8.x ✅<br>
+≥ 6.9.x <sup>(d)</sup> 🟨</td>
 </tr>
 <tr>
 <td>≤ 4.8.0 </td>
@@ -59,11 +54,15 @@ The following table specifies the compatibility of this JDBC wrapper with differ
 
 ✅ Fully compatible
 
-🟨 Compatibility tested with Cassandra 5.0.0-rc1 and DataStax Entreprise 7.0.0-a.
+🟨 Partially compatible
 
-🟡 Compatibility tested with Cassandra 5.0.0-beta1 and DataStax Entreprise 7.0.0-a.
+<sup>(a)</sup> Compatibility tested with Cassandra 5.0.0-rc1.
 
-🔶 Partially compatible: only for support of CQL type `vector` ([CEP-30](https://cwiki.apache.org/confluence/x/OQ40Dw)).
+<sup>(b)</sup> Compatibility tested with Cassandra 5.0.0-beta1.
+
+<sup>(c)</sup> Partially compatible: only for support of CQL type `vector` ([CEP-30](https://cwiki.apache.org/confluence/x/OQ40Dw)).
+
+<sup>(d)</sup> no support of CQL type `vector` ([CEP-30](https://cwiki.apache.org/confluence/x/OQ40Dw)).
 
 
 For more information, please check the
