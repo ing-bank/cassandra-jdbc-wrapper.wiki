@@ -16,5 +16,6 @@ Please find below the table of contents of the documentation of the JDBC wrapper
   * [Using asynchronous queries](https://github.com/ing-bank/cassandra-jdbc-wrapper/wiki/Working-with-JDBC-API#using-asynchronous-queries)
   * [Working with tuples and UDTs (User-Defined Types)](https://github.com/ing-bank/cassandra-jdbc-wrapper/wiki/Working-with-JDBC-API#working-with-tuples-and-udts-user-defined-types)
   * [Working with JSON](https://github.com/ing-bank/cassandra-jdbc-wrapper/wiki/Working-with-JDBC-API#working-with-json)
+  * [Support of special CQL commands](https://github.com/ing-bank/cassandra-jdbc-wrapper/wiki/Working-with-JDBC-API#support-of-special-cql-commands)
 
 The Javadoc is available [here](https://javadoc.io/doc/com.ing.data/cassandra-jdbc-wrapper).
