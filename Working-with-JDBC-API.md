@@ -14,6 +14,22 @@ public class HelloCassandra {
 }
 ```
 
+You can also obtain a connection using a `CassandraDataSource` instance:
+```java
+public class HelloCassandra {
+    public static void main(final String[] args) {
+        final List<ContactPoint> contactPoints = Arrays.asList(
+                ContactPoint.of("host1", 9042),
+                ContactPoint.of("host2", 9042),
+                ContactPoint.of("host3", 9042));
+        final CassandraDataSource dataSource = new CassandraDataSource(contactPoints, "keyspace");
+        dataSource.setLocalDataCenter("DC1");
+        // Using setters on dataSource instance to specify additional properties of the connection.
+        final Connection connection = dataSource.getConnection();
+    }
+}
+```
+
 If you want to use a pre-existing session, you can directly build a new `CassandraConnection` with the constructor `CassandraConnection(Session, String, ConsistencyLevel, debugMode, OptionSet)`. For example:
 
 ```java
@@ -132,6 +148,8 @@ public class HelloCassandra {
     sampleList.add("test1");
     sampleList.add("test2");
     preparedStatement.setObject(21, sampleList);                    // list
+    // Alternatively, you can use setArray method for lists:
+    preparedStatement.setArray(21, new ArrayImpl(sampleList));  
     final HashMap<String, String> sampleMap = new HashMap<String, String>();
     sampleMap.put("1", "test1");
     sampleMap.put("2", "test2");
@@ -425,4 +443,26 @@ ResultSet resultSet = statement.getResultSet();
 resultSet.next();
 String currentConsistencyLevel = resultSet.getString("consistency_level");
 System.out.println(currentConsistencyLevel); // This will print: LOCAL_ONE
+```
+
+## Serial consistency level management
+
+> [!NOTE]
+> This section is only applicable to the versions ≥4.14.0.
+
+You can modify the serial consistency level at any moment using the special CQL command `SERIAL CONSISTENCY [level]`.
+If there are multiple statements in the same query, the execution will become synchronous and sequential to support consistency level changes correctly.
+
+Example:
+```java
+// Use serial consistency level 'LOCAL_SERIAL' for the next queries.
+connection.createStatement().execute("SERIAL CONSISTENCY LOCAL_SERIAL");
+
+// Check the current serial consistency level.
+Statement statement = connection.createStatement();
+statement.execute("SERIAL CONSISTENCY");
+ResultSet resultSet = statement.getResultSet();
+resultSet.next();
+String currentSerialConsistencyLevel = resultSet.getString("serial_consistency_level");
+System.out.println(currentSerialConsistencyLevel); // This will print: LOCAL_SERIAL
 ```
