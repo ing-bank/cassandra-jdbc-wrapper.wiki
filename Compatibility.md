@@ -14,12 +14,16 @@ The following table specifies the compatibility of this JDBC wrapper with differ
 </thead>
 <tbody>
 <tr>
-<td>≥ 4.14.0</td>
+<td>4.15.0</td>
+<td>4.19.0</td>
+<td rowspan="2">2.1 - 5.0.x ✅</td>
+<td rowspan="5">5.0 - 6.x ✅ </td>
+<td rowspan="7" style="text-align:center">✅</td>
+<td rowspan="2" style="text-align:center">✅</td>
+</tr>
+<tr>
+<td>4.14.0</td>
 <td rowspan="2">4.18.1</td>
-<td>2.1 - 5.0.x ✅</td>
-<td rowspan="4">5.0 - 6.x ✅ </td>
-<td rowspan="6" style="text-align:center">✅</td>
-<td style="text-align:center">✅</td>
 </tr>
 <tr>
 <td>4.13.x</td>
