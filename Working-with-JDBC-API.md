@@ -540,8 +540,6 @@ string literal. The supported options are:
 > Using unknown options will throw a `SQLSyntaxErrorException`.
 >
 > Currently, unsupported options are: `BEGINTOKEN`, `BOOLSTYLE`, `CONFIGFILE`, `DATETIMEFORMAT`, `ENCODING`, `ENDTOKEN`, `MAXATTEMPTS`, `MAXOUTPUTSIZE`, `MAXREQUESTS`, `NULL` (use `NULLVAL` instead), `NUMPROCESSES`, `PAGETIMEOUT`, `RATEFILE`, `REPORTFREQUENCY`.
->
-> The special value `STDOUT` for the `target` parameter, used to print the CSV to the standard output, is not supported.
 
 A successful command execution will return a result set with a single row containing some information about the export process in a column named `result`.
 
@@ -570,3 +568,71 @@ So, the generated CSV file will look like this:
 "123.789";"895.99"
 "321.987";"89.50"
 ```
+
+## Importing table content from CSV file (`COPY FROM`)
+
+> [!NOTE]
+> This section is only applicable to the versions ≥4.15.0.
+
+You can import the content of CSV file into a table using the special CQL command 
+`COPY <tableName>[(<columns>)] FROM <origin>[ WITH <options>[ AND <options> ...]]`.
+
+The value of `tableName` is the name of the table into which the rows are inserted (it may be prefixed with the keyspace name).
+
+The value of `columns` is a subset of columns to import from the CSV file specified by adding a comma-separated list of column names.
+
+The value of `origin` is a string literal (with single quotes) representing the path to the imported file. If the 
+path to the origin file is not absolute, it is interpreted relative to the current working directory. The tilde 
+shorthand notation (`~/dir`) is supported for referring to the home directory. The special value `STDIN`, used to 
+import the CSV content from the the standard input, is not supported.
+
+The value of `options` must respect the following format: `<optionName> = <value>` where the value is quoted if it is a 
+string literal. The supported options are:
+
+| Option name    | Description                                                                    | Default value |
+|----------------|--------------------------------------------------------------------------------|---------------|
+| `BATCHSIZE`    | the number of rows inserted in a single batch                                  | 20            |
+| `DECIMALSEP`   | the character that is used as the decimal point separator                      | `.`           |
+| `DELIMITER`    | the character that is used to separate fields                                  | `,`           |
+| `ESCAPE`       | the character that is used to escape the literal uses of the `QUOTE` character | `\`           |
+| `HEADER`       | whether the first line in the CSV output file will contain the column names    | `false`       |
+| `MAXROWS`      | the maximum number of rows to import, negative meaning unlimited               | -1            |
+| `NULLVAL`      | the string placeholder for null values                                         | `null`        |
+| `QUOTE`        | the character that is used to enclose field values                             | `"`           |
+| `SKIPCOLS`     | a comma-separated list of column names to ignore                               | empty list    |
+| `SKIPROWS`     | the number of initial rows to skip                                             | 0             |
+| `THOUSANDSSEP` | the character that is used to separate thousands                               | empty string  |
+
+> [!WARNING]
+> Using unknown options will throw a `SQLSyntaxErrorException`.
+>
+> Currently, unsupported options are: `BOOLSTYLE`, `CHUNKSIZE`, `CONFIGFILE`, `DATETIMEFORMAT`, `ERRFILE`, `INGESTRATE`, `MAXATTEMPTS`, `MAXBATCHSIZE` (use `BATCHSIZE` instead), `MAXINSERTERRORS`, `MAXPARSEERRORS`, `MINBATCHSIZE` (use `BATCHSIZE` instead), `NULL` (use `NULLVAL` instead), `NUMPROCESSES`, `RATEFILE`, `REPORTFREQUENCY`, `TTL`.
+
+A successful command execution will return a result set with a single row containing some information about the import process in a column named `result`.
+
+Example:
+
+Considering the following CSV file **/path/to/import.csv**:
+```csv
+"ref";"label";"production_country";"usd_price"
+"123.456";"computer";"cn";"1299.00"
+"123.789";"smartphone";"cn";"895.99"
+"321.987";"chair";"jp";"89.50"
+```
+
+Executing the following code:
+```java
+connection.createStatement();
+.execute("COPY table1 (ref, label, usd_price) FROM '/path/to/import.csv' WITH HEADER = 'True' AND DELIMITER = ';'");
+// The result set will contain this value in the column "result":
+// 3 row(s) imported from 1 file in 1 batch(es) (0 skipped)
+```
+
+So, after import, the content of the table **table1** will be:
+
+| ref     | label      | usd_price |
+|---------|------------|-----------|
+| 123.456 | computer   | 1299.00   |
+| 123.789 | smartphone | 895.99    |
+| 321.987 | chair      | 89.50     |
+
