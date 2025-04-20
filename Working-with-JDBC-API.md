@@ -426,7 +426,7 @@ Some of the [special CQL commands available through the `cqlsh` CLI](https://cas
 > [!WARNING]
 > Special CQL commands are not available neither via `executeBatch()` method nor in `PreparedStatement` instances.
 
-## Consistency level management
+## Consistency level management (`CONSISTENCY`)
 
 You can modify the consistency level at any moment using the special CQL command `CONSISTENCY [level]`.
 If there are multiple statements in the same query, the execution will become synchronous and sequential to support consistency level changes correctly.
@@ -445,7 +445,7 @@ String currentConsistencyLevel = resultSet.getString("consistency_level");
 System.out.println(currentConsistencyLevel); // This will print: LOCAL_ONE
 ```
 
-## Serial consistency level management
+## Serial consistency level management (`SERIAL CONSISTENCY`)
 
 > [!NOTE]
 > This section is only applicable to the versions ≥4.14.0.
@@ -465,4 +465,108 @@ ResultSet resultSet = statement.getResultSet();
 resultSet.next();
 String currentSerialConsistencyLevel = resultSet.getString("serial_consistency_level");
 System.out.println(currentSerialConsistencyLevel); // This will print: LOCAL_SERIAL
+```
+
+## Executing a CQL script file (`SOURCE`)
+
+> [!NOTE]
+> This section is only applicable to the versions ≥4.15.0.
+
+You can execute CQL statements included in a single file using the special CQL command `SOURCE <filename>`.
+The value of `filename` is the path of the file containing the CQL statements to execute. If not absolute, the path is 
+interpreted relative to the current working directory. The tilde shorthand notation (`~/dir`) is supported for 
+referring to the home directory.
+
+By default, the statements will be executed asynchronously.
+
+If some of CQL statements included in the executed script return a result set or warnings, both will be ignored. 
+In this implementation, the `SOURCE` command always returns an empty result set without warnings.
+Also, contrary to the original `SOURCE` command, any error in the CQL script will abort the execution.
+
+Example:
+```java
+connection.createStatement().execute("SOURCE '/path/to/script.cql'");
+```
+
+If the given script contains the following statements:
+```
+INSERT INTO table1 (key, label) VALUES (1, 'value-A');
+INSERT INTO table1 (key, label) VALUES (2, 'value-B');
+INSERT INTO table1 (key, label) VALUES (3, 'value-C');
+SELECT key, label FROM table1;
+```
+The code above is equivalent to this one:
+```java
+connection.createStatement().execute(
+        "INSERT INTO table1 (key, label) VALUES (1, 'value-A');"
+        + "INSERT INTO table1 (key, label) VALUES (2, 'value-B');"
+        + "INSERT INTO table1 (key, label) VALUES (3, 'value-C');"
+);
+// The SELECT statement will also be executed but the result is ignored when using the SOURCE command.
+```
+
+## Exporting table content to CSV file (`COPY TO`)
+
+> [!NOTE]
+> This section is only applicable to the versions ≥4.15.0.
+
+You can export the content of a table to a CSV file using the special CQL command 
+`COPY <tableName>[(<columns>)] TO <target>[ WITH <options>[ AND <options> ...]]`.
+
+The value of `tableName` is the name of the table to copy (it may be prefixed with the keyspace name).
+
+The value of `columns` is a subset of columns to copy specified by adding a comma-separated list of column names.
+
+The value of `target` is a string literal (with single quotes) representing the path to the destination file. If the 
+path to the destination file is not absolute, it is interpreted relative to the current working directory. The tilde 
+shorthand notation (`~/dir`) is supported for referring to the home directory. The special value `STDOUT`, used to 
+print the CSV to the standard output, is not supported.
+
+The value of `options` must respect the following format: `<optionName> = <value>` where the value is quoted if it is a 
+string literal. The supported options are:
+
+| Option name    | Description                                                                    | Default value |
+|----------------|--------------------------------------------------------------------------------|---------------|
+| `DECIMALSEP`   | the character that is used as the decimal point separator                      | `.`           |
+| `DELIMITER`    | the character that is used to separate fields                                  | `,`           |
+| `ESCAPE`       | the character that is used to escape the literal uses of the `QUOTE` character | `\`           |
+| `HEADER`       | whether the first line in the CSV output file will contain the column names    | `false`       |
+| `NULLVAL`      | the string placeholder for null values                                         | `null`        |
+| `PAGESIZE`     | the number of rows to fetch in a single page                                   | 1000          |
+| `QUOTE`        | the character that is used to enclose field values                             | `"`           |
+| `THOUSANDSSEP` | the character that is used to separate thousands                               | empty string  |
+
+> [!WARNING]
+> Using unknown options will throw a `SQLSyntaxErrorException`.
+>
+> Currently, unsupported options are: `BEGINTOKEN`, `BOOLSTYLE`, `CONFIGFILE`, `DATETIMEFORMAT`, `ENCODING`, `ENDTOKEN`, `MAXATTEMPTS`, `MAXOUTPUTSIZE`, `MAXREQUESTS`, `NULL` (use `NULLVAL` instead), `NUMPROCESSES`, `PAGETIMEOUT`, `RATEFILE`, `REPORTFREQUENCY`.
+>
+> The special value `STDOUT` for the `target` parameter, used to print the CSV to the standard output, is not supported.
+
+A successful command execution will return a result set with a single row containing some information about the export process in a column named `result`.
+
+Example:
+
+Considering the table **table1**:
+
+| ref     | label      | usd_price |
+|---------|------------|-----------|
+| 123.456 | computer   | 1299.00   |
+| 123.789 | smartphone | 895.99    |
+| 321.987 | chair      | 89.50     |
+
+Executing the following code:
+```java
+connection.createStatement();
+.execute("COPY table1 (ref, usd_price) TO '/path/to/export.csv' WITH HEADER = 'True' AND DELIMITER = ';'");
+// The result set will contain this value in the column "result":
+// 3 row(s) exported to 1 file in 1 batch(es)
+```
+
+So, the generated CSV file will look like this:
+```csv
+"ref";"usd_price"
+"123.456";"1299.00"
+"123.789";"895.99"
+"321.987";"89.50"
 ```
