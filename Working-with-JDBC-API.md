@@ -18,7 +18,7 @@ You can also obtain a connection using a `CassandraDataSource` instance:
 ```java
 public class HelloCassandra {
     public static void main(final String[] args) {
-        final List<ContactPoint> contactPoints = Arrays.asList(
+        final List<ContactPoint> contactPoints = List.of(
                 ContactPoint.of("host1", 9042),
                 ContactPoint.of("host2", 9042),
                 ContactPoint.of("host3", 9042));
@@ -509,6 +509,7 @@ connection.createStatement().execute(
 
 > [!NOTE]
 > This section is only applicable to the versions ≥4.15.0.
+> Options `BOOLSTYLE` and `DATETIMEFORMAT` are only available since version 5.0.0.
 
 You can export the content of a table to a CSV file using the special CQL command 
 `COPY <tableName>[(<columns>)] TO <target>[ WITH <options>[ AND <options> ...]]`.
@@ -525,21 +526,29 @@ print the CSV to the standard output, is not supported.
 The value of `options` must respect the following format: `<optionName> = <value>` where the value is quoted if it is a 
 string literal. The supported options are:
 
-| Option name    | Description                                                                    | Default value |
-|----------------|--------------------------------------------------------------------------------|---------------|
-| `DECIMALSEP`   | the character that is used as the decimal point separator                      | `.`           |
-| `DELIMITER`    | the character that is used to separate fields                                  | `,`           |
-| `ESCAPE`       | the character that is used to escape the literal uses of the `QUOTE` character | `\`           |
-| `HEADER`       | whether the first line in the CSV output file will contain the column names    | `false`       |
-| `NULLVAL`      | the string placeholder for null values                                         | `null`        |
-| `PAGESIZE`     | the number of rows to fetch in a single page                                   | 1000          |
-| `QUOTE`        | the character that is used to enclose field values                             | `"`           |
-| `THOUSANDSSEP` | the character that is used to separate thousands                               | empty string  |
+| Option name      | Description                                                                    | Default value         |
+|------------------|--------------------------------------------------------------------------------|-----------------------|
+| `BOOLSTYLE`      | the boolean indicators for True and False                                      | `True,False`          |
+| `DATETIMEFORMAT` | the format for writing time data                                               | `%Y-%m-%d %H:%M:%S%z` |
+| `DECIMALSEP`     | the character that is used as the decimal point separator                      | `.`                   |
+| `DELIMITER`      | the character that is used to separate fields                                  | `,`                   |
+| `ESCAPE`         | the character that is used to escape the literal uses of the `QUOTE` character | `\`                   |
+| `HEADER`         | whether the first line in the CSV output file will contain the column names    | `false`               |
+| `NULLVAL`        | the string placeholder for null values                                         | `null`                |
+| `PAGESIZE`       | the number of rows to fetch in a single page                                   | 1000                  |
+| `QUOTE`          | the character that is used to enclose field values                             | `"`                   |
+| `THOUSANDSSEP`   | the character that is used to separate thousands                               | empty string          |
+
+> [!NOTE]
+> For the option `DATETIMEFORMAT`, the timestamp uses the <a href="https://www.bairesdev.com/tools/strftime/">strftime</a> format.
+> Note that codes `%c`, `%x` and `%X` are not supported. Also, the code `%w` corresponds to the weekday number in Java (Monday = 1 ... Sunday = 7). English locale is used to format days and months names.
+>
+> For the option `BOOLSTYLE`, the value must be a comma-separated string of two indicators where the first one is for True values. For example: yes,no. If the provided value is invalid, the default style will be applied.
 
 > [!WARNING]
 > Using unknown options will throw a `SQLSyntaxErrorException`.
 >
-> Currently, unsupported options are: `BEGINTOKEN`, `BOOLSTYLE`, `CONFIGFILE`, `DATETIMEFORMAT`, `ENCODING`, `ENDTOKEN`, `MAXATTEMPTS`, `MAXOUTPUTSIZE`, `MAXREQUESTS`, `NULL` (use `NULLVAL` instead), `NUMPROCESSES`, `PAGETIMEOUT`, `RATEFILE`, `REPORTFREQUENCY`.
+> Currently, unsupported options are: `BEGINTOKEN`, `CONFIGFILE`, `ENCODING`, `ENDTOKEN`, `MAXATTEMPTS`, `MAXOUTPUTSIZE`, `MAXREQUESTS`, `NULL` (use `NULLVAL` instead), `NUMPROCESSES`, `PAGETIMEOUT`, `RATEFILE`, `REPORTFREQUENCY`.
 
 A successful command execution will return a result set with a single row containing some information about the export process in a column named `result`.
 
@@ -573,6 +582,7 @@ So, the generated CSV file will look like this:
 
 > [!NOTE]
 > This section is only applicable to the versions ≥4.15.0.
+> Options `BOOLSTYLE` and `DATETIMEFORMAT` are only available since version 5.0.0.
 
 You can import the content of CSV file into a table using the special CQL command 
 `COPY <tableName>[(<columns>)] FROM <origin>[ WITH <options>[ AND <options> ...]]`.
@@ -589,24 +599,33 @@ import the CSV content from the the standard input, is not supported.
 The value of `options` must respect the following format: `<optionName> = <value>` where the value is quoted if it is a 
 string literal. The supported options are:
 
-| Option name    | Description                                                                    | Default value |
-|----------------|--------------------------------------------------------------------------------|---------------|
-| `BATCHSIZE`    | the number of rows inserted in a single batch                                  | 20            |
-| `DECIMALSEP`   | the character that is used as the decimal point separator                      | `.`           |
-| `DELIMITER`    | the character that is used to separate fields                                  | `,`           |
-| `ESCAPE`       | the character that is used to escape the literal uses of the `QUOTE` character | `\`           |
-| `HEADER`       | whether the first line in the CSV output file will contain the column names    | `false`       |
-| `MAXROWS`      | the maximum number of rows to import, negative meaning unlimited               | -1            |
-| `NULLVAL`      | the string placeholder for null values                                         | `null`        |
-| `QUOTE`        | the character that is used to enclose field values                             | `"`           |
-| `SKIPCOLS`     | a comma-separated list of column names to ignore                               | empty list    |
-| `SKIPROWS`     | the number of initial rows to skip                                             | 0             |
-| `THOUSANDSSEP` | the character that is used to separate thousands                               | empty string  |
+| Option name      | Description                                                                    | Default value          |
+|------------------|--------------------------------------------------------------------------------|------------------------|
+| `BOOLSTYLE`      | the boolean indicators for True and False                                      | `True,False`           |
+| `DATETIMEFORMAT` | the format for reading time data                                               | `%Y-%m-%d %H:%M:%S%z`  |
+| `BATCHSIZE`      | the number of rows inserted in a single batch                                  | 20                     |
+| `DECIMALSEP`     | the character that is used as the decimal point separator                      | `.`                    |
+| `DELIMITER`      | the character that is used to separate fields                                  | `,`                    |
+| `ESCAPE`         | the character that is used to escape the literal uses of the `QUOTE` character | `\`                    |
+| `HEADER`         | whether the first line in the CSV output file will contain the column names    | `false`                |
+| `MAXROWS`        | the maximum number of rows to import, negative meaning unlimited               | -1                     |
+| `NULLVAL`        | the string placeholder for null values                                         | `null`                 |
+| `QUOTE`          | the character that is used to enclose field values                             | `"`                    |
+| `SKIPCOLS`       | a comma-separated list of column names to ignore                               | empty list             |
+| `SKIPROWS`       | the number of initial rows to skip                                             | 0                      |
+| `THOUSANDSSEP`   | the character that is used to separate thousands                               | empty string           |
+
+> [!NOTE]
+> For the option `DATETIMEFORMAT`, the timestamp uses the <a href="https://www.bairesdev.com/tools/strftime/">strftime</a> format.
+> Note that codes `%c`, `%x` and `%X` are not supported. Also, the code `%w` corresponds to the weekday number in Java (Monday = 1 ... Sunday = 7). English locale is used to parse days and months names.
+>
+> For the option `BOOLSTYLE`, the value must be a comma-separated string of two indicators where the first one is for True values. For example: yes,no. If the provided value is invalid, the default style will be applied.
+
 
 > [!WARNING]
 > Using unknown options will throw a `SQLSyntaxErrorException`.
 >
-> Currently, unsupported options are: `BOOLSTYLE`, `CHUNKSIZE`, `CONFIGFILE`, `DATETIMEFORMAT`, `ERRFILE`, `INGESTRATE`, `MAXATTEMPTS`, `MAXBATCHSIZE` (use `BATCHSIZE` instead), `MAXINSERTERRORS`, `MAXPARSEERRORS`, `MINBATCHSIZE` (use `BATCHSIZE` instead), `NULL` (use `NULLVAL` instead), `NUMPROCESSES`, `RATEFILE`, `REPORTFREQUENCY`, `TTL`.
+> Currently, unsupported options are: `CHUNKSIZE`, `CONFIGFILE`, `ERRFILE`, `INGESTRATE`, `MAXATTEMPTS`, `MAXBATCHSIZE` (use `BATCHSIZE` instead), `MAXINSERTERRORS`, `MAXPARSEERRORS`, `MINBATCHSIZE` (use `BATCHSIZE` instead), `NULL` (use `NULLVAL` instead), `NUMPROCESSES`, `RATEFILE`, `REPORTFREQUENCY`, `TTL`.
 
 A successful command execution will return a result set with a single row containing some information about the import process in a column named `result`.
 
