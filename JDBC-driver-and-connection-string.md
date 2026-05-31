@@ -143,24 +143,18 @@ For example, using the dedicated protocol `jdbc:cassandra:astra:`:
 jdbc:cassandra:astra://my_astra_db/keyspace?token=Astra.token&consistency=LOCAL_QUORUM
 ```
 
-> [!NOTE]
-> The protocol `jdbc:cassandra:astra:` is only available in the versions ≥4.16.0. For previous versions, you can use the [Astra JDBC driver](https://github.com/DataStax-Examples/astra-jdbc-connector/tree/main) or the dedicated protocol `jdbc:cassandra:dbaas:` (now deprecated).
-
-For versions prior to 4.16.0, if you use the protocol `jdbc:cassandra:dbaas:`, so one would need to specify the following parameters:
+If you want to use a secure connect bundle, so one would need to specify the following parameters:
 * `secureconnectbundle`: the fully qualified path of the cloud secure connect bundle file
 * `keyspace`: the keyspace to connect to
 * `user`: the username
 * `password`: the password (if you are using an AstraDB token, you can specify it here and set `user` value to `token`)
 
-For example, using the dedicated protocol `jdbc:cassandra:dbaas:`:
+For example:
 ```
-jdbc:cassandra:dbaas:///keyspace?consistency=LOCAL_QUORUM&user=my_user&password=my_password&secureconnectbundle=/path/to/location/secure-connect-bundle-cluster.zip
+jdbc:cassandra:astra:///keyspace?consistency=LOCAL_QUORUM&user=my_user&password=my_password&secureconnectbundle=/path/to/location/secure-connect-bundle-cluster.zip
 ```
 > [!NOTE]
 > Whatever the host(s) given here will be ignored and will be fetched from the cloud secure connect bundle. So, you can let the host part empty.
-
-> [!IMPORTANT]
-> The protocol `jdbc:cassandra:dbaas:` is deprecated since the version 4.16.0, and it will be removed in a future release. Please migrate to `jdbc:cassandra:astra:` protocol as soon as possible.
 
 For further information about connecting to AstraDB, see [cloud documentation](https://docs.datastax.com/en/developer/java-driver/latest/manual/cloud/).
 
