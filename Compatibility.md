@@ -9,6 +9,7 @@ The following table specifies the compatibility of this JDBC wrapper with differ
 <th>Apache Cassandra®</th>
 <th>DataStax Enterprise</th>
 <th>DataStax Astra</th>
+<th>DataStax HCD (Hyper-Converged Database)</hd>
 <th>Amazon Keyspaces</th>
 <th>Minimal Java version</th>
 </tr>
@@ -18,8 +19,9 @@ The following table specifies the compatibility of this JDBC wrapper with differ
 <td>5.0.5</td>
 <td>4.19.4</td>
 <td rowspan="9">2.1 - 5.0.x ✅</td>
-<td rowspan="12">5.0 - 6.x ✅ </td>
+<td rowspan="12">5.0 - 6.x ✅</td>
 <td rowspan="14" style="text-align:center">✅</td>
+<td rowspan="3">1.x - 2.x ✅<sup>(e)</sup></td>
 <td rowspan="9" style="text-align:center">✅</td>
 <td rowspan="3">17</td>
 </tr>
@@ -34,6 +36,7 @@ The following table specifies the compatibility of this JDBC wrapper with differ
 <tr>
 <td>4.16.7</td>
 <td>4.19.4</td>
+<td rowspan="11">N/A</td>
 <td rowspan="11">8</td>
 </tr>
 <tr>
@@ -97,8 +100,9 @@ The following table specifies the compatibility of this JDBC wrapper with differ
 
 <sup>(c)</sup> Partially compatible: only for support of CQL type `vector` ([CEP-30](https://cwiki.apache.org/confluence/x/OQ40Dw)).
 
-<sup>(d)</sup> no support of CQL type `vector` ([CEP-30](https://cwiki.apache.org/confluence/x/OQ40Dw)).
+<sup>(d)</sup> No support of CQL type `vector` ([CEP-30](https://cwiki.apache.org/confluence/x/OQ40Dw)).
 
+<sup>(e)</sup> Compatibility not tested by the maintainers of Cassandra JDBC wrapper.
 
 For more information, please check the
 [compatibility matrix](https://docs.datastax.com/en/driver-matrix/docs/java-drivers.html) and read the
