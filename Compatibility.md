@@ -16,7 +16,7 @@ The following table specifies the compatibility of this JDBC wrapper with differ
 </thead>
 <tbody>
 <tr>
-<td>5.0.5</td>
+<td>5.0.5 → 5.0.6</td>
 <td>4.19.4</td>
 <td rowspan="9">2.1 - 5.0.x ✅</td>
 <td rowspan="12">5.0 - 6.x ✅</td>
@@ -34,7 +34,7 @@ The following table specifies the compatibility of this JDBC wrapper with differ
 <td>4.19.2</td>
 </tr>
 <tr>
-<td>4.16.7</td>
+<td>4.16.7 → 4.16.8</td>
 <td>4.19.4</td>
 <td rowspan="11">N/A</td>
 <td rowspan="11">8</td>
